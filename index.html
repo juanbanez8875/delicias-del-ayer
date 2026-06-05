@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delicias del Ayer — Pastelería de Tradición</title>
+    
+    <!-- Premium Fonts from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS loaded via CDN with fully customized colors and theme config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["'Plus Jakarta Sans'", "sans-serif"],
+              serif: ["'Libre Caslon Text'", "serif"],
+            },
+            colors: {
+              primary: '#c2a47e',
+              secondary: '#a38c71',
+              surface: '#0a0a0a',
+              'surface-dim': '#1a1a1a',
+              'surface-container': '#0d0d0d',
+              'surface-container-low': '#141414',
+              'surface-container-high': '#262626',
+              'surface-container-lowest': '#0d0d0d',
+              'on-surface': '#d1d1d1',
+              'on-surface-variant': '#888888',
+              background: '#0a0a0a',
+              'outline-variant': '#262626',
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Custom CSS Styles -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Lucide Icons Library Bundle -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="font-sans antialiased selection:bg-primary/30 selection:text-white">
+
+    <!-- Ambient Glow Effects -->
+    <div class="absolute top-20 left-10 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none z-0"></div>
+    <div class="absolute top-[120vh] right-10 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+    <!-- HEADER NAVIGATION BAR -->
+    <header id="app-header" class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant/65">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between">
+        
+        <!-- Logo Brand -->
+        <a href="#" class="flex flex-col select-none group">
+          <span class="font-serif text-2xl md:text-3xl text-primary font-bold tracking-tight group-hover:text-[#b0926c] transition-colors">
+            Delicias del Ayer
+          </span>
+          <span class="font-sans text-[9px] uppercase tracking-widest text-primary font-bold">
+            Pastelería de Tradición
+          </span>
+        </a>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-4">
+          <!-- Reservation Shelf Trigger -->
+          <button id="open-cart-btn" class="p-2.5 rounded-full bg-surface-container border border-outline-variant hover:bg-surface-container-high transition-colors text-primary relative select-none">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cart-count-badge" class="hidden absolute -top-1 -right-1 bg-primary text-black text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-sm animate-bounce">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN BODY SECTIONS -->
+    <main class="relative z-10">
+
+      <!-- HERO SECTION -->
+      <section class="relative w-full h-[75vh] min-h-[500px] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+          <img
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFSFxDTJfpr45of7uUuXNxxAth_9HbCrN1x8jmlKRF8ZogMQFetS9ryoH8b9l6SfHSjSbzeLzAw0TqzywdZRdTDxiBAavgoKrI2nRZg5Bi91CnMXzBMODbNip8XsUVuIQ1zzkWSFY-Cd0aE0WpMHIevEzlNSCHNPrp-3jwpmre8_Cn6YO7bM_2Mz38U5Pa88qehDCOS7Kcxcz8JYBicgizUz40Xh4Lc4FZVjuVXvdTgtrLRQIE_FLO4vrzkVI-4UPUXsh5ItjcX04"
+            alt="Delicias del Ayer Banner"
+            class="w-full h-full object-cover select-none"
+          />
+          <div class="absolute inset-0 bg-[#0a0a0a]/75 backdrop-blur-[1px]"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-surface/20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant/60 shadow-sm text-xs font-semibold text-primary mb-4">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-primary"></i>
+            <span>Sabor de Siempre, Horneado Hoy</span>
+          </div>
+
+          <h1 class="font-serif text-4xl md:text-6xl text-primary font-bold tracking-tight mb-4 drop-shadow-sm leading-[1.12]">
+            Tradición y dulzura en cada bocado
+          </h1>
+
+          <p class="font-sans text-sm md:text-base text-on-surface-variant max-w-2xl mb-8 leading-relaxed">
+            En <strong class="text-primary font-bold">Delicias del Ayer</strong> recreamos las recetas ancestrales de la repostería y panadería artesanal con insumos frescos del día, trayendo de vuelta los aromas que marcaron tu infancia.
+          </p>
+
+          <a
+            href="#catalogo"
+            class="inline-flex items-center justify-center gap-1.5 px-8 py-4 bg-primary text-black rounded-md font-sans font-bold text-sm shadow-md shadow-primary/10 hover:bg-[#b0926c] hover:-translate-y-0.5 active:translate-y-0 transition-all border border-white/20"
+          >
+            <span>Explorar el Catálogo</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </section>
+
+      <!-- ENDLESS ROTATING HERO CAROUSEL -->
+      <section class="py-8 bg-surface-container-low border-y border-outline-variant/30 overflow-hidden relative">
+        <div class="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-surface-container-low to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-surface-container-low to-transparent z-10 pointer-events-none"></div>
+        
+        <div id="scrolling-carousel" class="flex w-[200%] gap-6 items-center px-4 animate-loop-scroll">
+          <!-- Dynamic looping elements generated in JS -->
+        </div>
+      </section>
+
+      <!-- INTERACTIVE DIGITAL CATALOG SHELF -->
+      <section id="catalogo" class="py-16 max-w-7xl mx-auto px-4 md:px-8">
+        
+        <div class="text-center mb-12">
+          <span class="font-sans text-xs uppercase tracking-widest text-secondary font-extrabold mb-1 block">
+            Nuestro Armario Fresco
+          </span>
+          <h2 class="font-serif text-3xl md:text-4xl text-primary font-bold">
+            Descubre Nuestro Catálogo
+          </h2>
+          <div class="w-16 h-0.5 bg-secondary/30 mx-auto mt-3.5 mb-1.5"></div>
+          <div class="w-24 h-0.5 bg-secondary/30 mx-auto"></div>
+        </div>
+
+        <!-- Catalog Filtering Shelf -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-xl p-5 mb-8 flex flex-col md:flex-row gap-4 items-center justify-between shadow-sm">
+          <!-- Category buttons container -->
+          <div class="flex flex-wrap gap-2 justify-center w-full md:w-auto text-xs">
+            <button onclick="changeCategory('Todos')" id="cat-Todos" class="cat-btn flex items-center gap-1.5 px-4 py-2 font-bold rounded-lg border transition-all duration-300 bg-primary border-primary text-black shadow-sm">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+              <span>Todos</span>
+            </button>
+            <button onclick="changeCategory('Dulces')" id="cat-Dulces" class="cat-btn flex items-center gap-1.5 px-4 py-2 font-bold rounded-lg border transition-all duration-300 bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:bg-surface-container-high">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Dulces</span>
+            </button>
+            <button onclick="changeCategory('Salados')" id="cat-Salados" class="cat-btn flex items-center gap-1.5 px-4 py-2 font-bold rounded-lg border transition-all duration-300 bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:bg-surface-container-high">
+              <i data-lucide="chef-hat" class="w-3.5 h-3.5"></i>
+              <span>Salados</span>
+            </button>
+            <button onclick="changeCategory('En Vitrina')" id="cat-EnVitrina" class="cat-btn flex items-center gap-1.5 px-4 py-2 font-bold rounded-lg border transition-all duration-300 bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:bg-surface-container-high">
+              <i data-lucide="info" class="w-3.5 h-3.5"></i>
+              <span>En Vitrina</span>
+            </button>
+          </div>
+
+          <!-- Dynamic Search Shelf -->
+          <div class="relative w-full md:w-80">
+            <input
+              type="text"
+              id="search-input"
+              oninput="handleSearch(this.value)"
+              placeholder="Buscar delicia..."
+              class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl pl-10 pr-4 py-2.5 text-xs text-on-surface placeholder:text-on-surface-variant focus:border-primary outline-none focus:ring-1 focus:ring-primary transition-all font-medium"
+            />
+            <div class="absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant">
+              <i data-lucide="search" class="w-3.5 h-3.5"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catalog Deck Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Populated from JS -->
+        </div>
+
+        <!-- No search matches -->
+        <div id="no-products-msg" class="hidden text-center py-16 bg-surface-container-low border border-outline-variant rounded-xl">
+          <i data-lucide="info" class="w-8 h-8 text-secondary/40 mx-auto mb-3"></i>
+          <h4 class="font-serif text-lg text-primary font-bold">No se encontraron delicias</h4>
+          <p class="font-sans text-xs text-on-surface-variant mt-1.5 mb-4">Prueba modificando tus filtros o ingresando otro término.</p>
+          <button onclick="resetFilters()" class="mt-4 px-4 py-2 bg-secondary text-black text-xs font-sans font-bold rounded hover:bg-[#8e755a] transition-all">
+            Restaurar Armario
+          </button>
+        </div>
+      </section>
+
+      <!-- REVIEWS & COMMENTS SECTION -->
+      <section class="py-16 bg-surface-container-lowest border-t border-outline-variant/40">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+          
+          <!-- Configuration Banner for Google Sheets sync -->
+          <div id="sheet-config-panel" class="hidden bg-surface-container border border-outline-variant p-5 rounded-xl mb-8 shadow-inner relative overflow-hidden transition-all duration-300">
+            <div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+            <div class="flex items-start gap-3.5 mb-4">
+              <i data-lucide="file-spreadsheet" class="w-6 h-6 text-primary flex-shrink-0 mt-0.5"></i>
+              <div>
+                <h4 class="font-serif text-base text-primary font-bold">Sincronización con Google Sheets en Vivo</h4>
+                <p class="font-sans text-xs text-on-surface-variant leading-relaxed mt-1">
+                  Convierte tu página en una plataforma dinámica vinculando un documento público de Google Sheets. 
+                  Cualquier comentario agregado en la hoja se reflejará instantáneamente aquí.
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-center">
+                <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    id="use-sheet-checkbox"
+                    onchange="toggleSheetUsage(this.checked)"
+                    class="rounded border-outline-variant text-primary focus:ring-primary w-4.5 h-4.5 bg-surface"
+                  />
+                  <span class="font-sans text-xs font-bold text-on-surface">
+                    Utilizar Google Sheet en tiempo real como origen de opiniones
+                  </span>
+                </label>
+              </div>
+
+              <div class="bg-surface-container-low p-3.5 rounded border border-outline-variant/40 space-y-2 text-xs">
+                <label for="sheet-id-input" class="block font-sans text-[10px] font-bold text-secondary uppercase tracking-widest">
+                  ID de Spreadsheet de Google Sheets
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input
+                    id="sheet-id-input"
+                    type="text"
+                    placeholder="Ej. 1z-G0B7L7YhRNYgZfN8k8_Q-F-Gv9eLpQ_l4H1P_tG9I"
+                    class="flex-grow bg-surface-container-lowest border border-outline-variant rounded-md px-3 py-2 text-xs text-on-surface focus:border-primary outline-none font-mono"
+                  />
+                  <button
+                    onclick="connectGoogleSheet()"
+                    class="px-5 py-2 bg-primary text-black text-xs font-sans font-bold rounded-md hover:bg-[#b0926c] transition-all flex items-center justify-center gap-1.5"
+                  >
+                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                    <span>Conectar</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Error Box -->
+              <div id="sheet-error-box" class="hidden bg-red-950/20 text-red-400 border border-red-900/30 p-3 rounded-lg text-xs font-sans flex items-start gap-2.5">
+                <i data-lucide="alert-triangle" class="w-4 h-4 flex-shrink-0 text-red-500 mt-0.5"></i>
+                <div id="sheet-error-msg"></div>
+              </div>
+
+              <!-- Instructions -->
+              <div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant/40 text-xs text-on-surface-variant font-sans space-y-2 leading-relaxed">
+                <span class="font-bold text-primary flex items-center gap-1.5 shadow-sm text-[11px] uppercase tracking-wider">
+                  <i data-lucide="info" class="w-3.5 h-3.5 text-secondary"></i>
+                  Instrucciones de formato del documento:
+                </span>
+                <ol class="list-decimal pl-4 space-y-1 text-[11px]">
+                  <li>Crea una nueva hoja de cálculo en Google Sheets.</li>
+                  <li>Configura la primera fila con estas cuatro columnas: <strong>Nombre</strong>, <strong>Calificación</strong> (1 al 5), <strong>Mensaje</strong>, y <strong>Fecha</strong>.</li>
+                  <li>Ve al menú <strong>Compartir</strong> en la esquina superior derecha y configúralos como <strong>"Cualquier persona con el enlace puede ver"</strong>.</li>
+                  <li>Extrae el ID largo desde la URL del documento y pégalo arriba.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section Grid: Views list vs Form -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Block: opinion list -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-2">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <i data-lucide="message-square" class="w-5 h-5 text-primary"></i>
+                    <h3 class="font-serif text-2xl md:text-3xl text-primary font-bold">Lo que dicen nuestros clientes</h3>
+                  </div>
+                  <p class="font-sans text-xs text-on-surface-variant font-medium tracking-wide">
+                    Nuestra mayor recompensa es endulzar los recuerdos de tu hogar.
+                  </p>
+                </div>
+
+                <!-- Live syncing and setup triggers -->
+                <div class="inline-flex gap-2">
+                  <button
+                    id="sync-btn"
+                    onclick="triggerManualSync()"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant rounded-md text-[11px] font-sans font-bold text-primary transition-all active:scale-95 disabled:opacity-50 select-none cursor-pointer"
+                  >
+                    <i data-lucide="refresh-cw" id="sync-icon" class="w-3.5 h-3.5"></i>
+                    <span id="sync-text">Actualizar</span>
+                  </button>
+
+                  <button
+                    onclick="toggleSheetConfigPanel()"
+                    id="link-sheet-btn"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 border rounded-md text-[11px] font-sans font-bold transition-all select-none cursor-pointer bg-surface-container hover:bg-surface-container-high border-outline-variant text-[#c2a47e]"
+                  >
+                    <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
+                    <span>Vincular Sheet</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <span id="sync-status-dot" class="inline-block w-2.5 h-2.5 rounded-full bg-secondary"></span>
+                <span id="sync-status-text" class="font-mono text-[10px] text-on-surface-variant uppercase tracking-wider font-bold">
+                  Carga de opiniones locales activa
+                </span>
+              </div>
+
+              <!-- List Container -->
+              <div id="reviews-list" class="space-y-4 max-h-[460px] overflow-y-auto pr-2 custom-scrollbar">
+                <!-- Appended in JS -->
+              </div>
+            </div>
+
+            <!-- Right Block: Write Review Form -->
+            <div class="lg:col-span-5 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-lg texture-overlay">
+              <h3 class="font-serif text-lg text-primary font-bold border-b border-secondary/10 pb-3 mb-4">
+                Deja tu opinión en la bitácora
+              </h3>
+
+              <!-- Validation/Success Banner -->
+              <div id="review-banner" class="hidden mb-4 bg-emerald-950/20 text-emerald-300 text-xs border border-emerald-900/40 p-3 rounded-lg flex items-center gap-2 font-sans font-medium leading-relaxed">
+                <span id="review-banner-text"></span>
+              </div>
+
+              <form id="review-form" onsubmit="handleReviewSubmit(event)" class="space-y-4">
+                <div class="space-y-1.5">
+                  <label for="rev-name" class="block font-sans text-[10px] text-secondary uppercase tracking-widest font-bold">
+                    Nombre o Apodo
+                  </label>
+                  <input
+                    type="text"
+                    id="rev-name"
+                    required
+                    placeholder="Ej. Juan de Solís"
+                    class="w-full bg-surface-container border border-outline-variant rounded-md px-3.5 py-2.5 text-xs text-on-surface focus:border-primary outline-none transition-colors"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label class="block font-sans text-[10px] text-secondary uppercase tracking-widest font-bold">
+                    Tu Calificación
+                  </label>
+                  <div class="flex gap-1.5">
+                    <!-- Rating clickable stars -->
+                    <button type="button" onclick="setFormRating(1)" class="star-btn p-0.5 text-primary"><i data-lucide="star" class="w-5 h-5 fill-primary text-primary"></i></button>
+                    <button type="button" onclick="setFormRating(2)" class="star-btn p-0.5 text-primary"><i data-lucide="star" class="w-5 h-5 fill-primary text-primary"></i></button>
+                    <button type="button" onclick="setFormRating(3)" class="star-btn p-0.5 text-primary"><i data-lucide="star" class="w-5 h-5 fill-primary text-primary"></i></button>
+                    <button type="button" onclick="setFormRating(4)" class="star-btn p-0.5 text-primary"><i data-lucide="star" class="w-5 h-5 fill-primary text-primary"></i></button>
+                    <button type="button" onclick="setFormRating(5)" class="star-btn p-0.5 text-primary"><i data-lucide="star" class="w-5 h-5 fill-primary text-primary"></i></button>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5">
+                  <label for="rev-text" class="block font-sans text-[10px] text-secondary uppercase tracking-widest font-bold">
+                    Tu comentario o vivencia
+                  </label>
+                  <textarea
+                    id="rev-text"
+                    required
+                    rows="3"
+                    placeholder="Platícanos qué te pareció tu pedido..."
+                    class="w-full bg-surface-container border border-outline-variant rounded-md px-3.5 py-2.5 text-xs text-on-surface focus:border-primary outline-none transition-colors resize-none"
+                  ></textarea>
+                </div>
+
+                <button
+                  type="submit"
+                  class="w-full bg-secondary text-black py-3 px-4 rounded font-sans font-bold text-xs tracking-wider hover:opacity-90 transition-all shadow-sm relative cursor-pointer"
+                >
+                  Compartir Reseña
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT ENQUIRY SECTION -->
+      <section id="contacto" class="py-16 max-w-4xl mx-auto px-4 md:px-6">
+        <div class="text-center mb-8">
+          <i data-lucide="chef-hat" class="w-8 h-8 text-primary mx-auto mb-3"></i>
+          <h2 class="font-serif text-3xl text-primary font-bold">¿Tienes algún pedido especial o evento familiar?</h2>
+          <p class="font-sans text-xs text-on-surface-variant max-w-xl mx-auto mt-2 leading-relaxed">
+            Platícanos qué necesitas y nuestros maestros reposteros se pondrán en contacto contigo hoy mismo.
+          </p>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-xl p-6 md:p-8 border border-outline-variant shadow-xl relative overflow-hidden texture-overlay">
+          <!-- Decorative subtle gradient rule -->
+          <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent"></div>
+
+          <!-- Contact Success Box -->
+          <div id="contact-success" class="hidden text-center py-8 space-y-4">
+            <div class="w-12 h-12 bg-emerald-950/20 text-emerald-400 border border-emerald-900/30 rounded-full flex items-center justify-center mx-auto shadow-md">
+              <i data-lucide="check" class="w-6 h-6"></i>
+            </div>
+            <h4 class="font-serif text-lg text-primary font-bold">¡Tu consulta ha sido enviada!</h4>
+            <p class="font-sans text-xs text-on-surface-variant max-w-md mx-auto leading-relaxed">
+              Hemos registrado tus datos correctamente. Uno de nuestros panaderos se pondrá en contacto contigo muy pronto.
+            </p>
+            <button
+              onclick="resetContactForm()"
+              class="px-6 py-2.5 border border-outline text-secondary hover:bg-surface-container font-sans font-semibold text-xs rounded transition-colors"
+            >
+              Volver a escribir
+            </button>
+          </div>
+
+          <!-- Contact Form Body -->
+          <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="contact-name" class="block font-sans text-[10px] text-secondary uppercase tracking-widest font-bold">
+                  Nombre Completo
+                </label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  required
+                  placeholder="Ej. Carlos Fuentes"
+                  class="w-full bg-surface-container border border-outline-variant rounded-md px-3.5 py-2.5 text-xs text-on-surface focus:border-primary outline-none focus:ring-1 focus:ring-primary transition-colors"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="contact-email" class="block font-sans text-[10px] text-secondary uppercase tracking-widest font-bold">
+                  Correo Electrónico
+                </label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  required
+                  placeholder="Ej. carlos@correo.mex"
+                  class="w-full bg-surface-container border border-outline-variant rounded-md px-3.5 py-2.5 text-xs text-on-surface focus:border-primary outline-none focus:ring-1 focus:ring-primary transition-colors"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="contact-message" class="block font-sans text-[10px] text-secondary uppercase tracking-widest font-bold">
+                Tu Mensaje o Especificaciones del Evento
+              </label>
+              <textarea
+                id="contact-message"
+                required
+                rows="4"
+                placeholder="Indícanos la fecha de tu evento, cantidad de invitados o sabores y rellenos favoritos..."
+                class="w-full bg-surface-container border border-outline-variant rounded-md px-3.5 py-2.5 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors resize-none"
+              ></textarea>
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button
+                type="submit"
+                class="px-8 py-3 bg-secondary text-black rounded border border-white/10 font-sans font-bold text-xs hover:opacity-90 transition-all shadow-md flex items-center gap-2 relative group cursor-pointer"
+              >
+                <span>Enviar Consulta</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface-container border-t border-outline-variant/65 py-10 mt-16 text-center text-on-surface-variant">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 space-y-6">
+        <div class="font-serif text-primary text-xl font-bold">Delicias del Ayer</div>
+        
+        <!-- Social information -->
+        <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-sans font-semibold">
+          <span class="text-secondary font-bold">Horarios: Lun-Sáb 8:00 - 20:00</span>
+          <a href="#" class="text-on-surface-variant hover:text-primary transition-colors">Facebook</a>
+          <a href="#" class="text-on-surface-variant hover:text-primary transition-colors">Instagram</a>
+          <a href="#" class="text-on-surface-variant hover:text-primary transition-colors">Contacto</a>
+        </div>
+
+        <div class="w-12 h-[1px] bg-outline-variant mx-auto"></div>
+
+        <p class="font-mono text-[10px] tracking-wide uppercase select-none">
+          © 2026 Delicias del Ayer Pastelería. Hecho con Amor Tradicional.
+        </p>
+      </div>
+    </footer>
+
+    <!-- PRODUCT DETAIL POPUP MODAL -->
+    <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+      <div class="relative w-full max-w-4xl bg-surface rounded-xl overflow-hidden shadow-2xl border border-outline-variant max-h-[90vh] overflow-y-auto texture-overlay custom-scrollbar">
+        
+        <!-- Close Button -->
+        <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 p-2 bg-black/50 hover:bg-black/80 rounded-full border border-white/10 transition-colors cursor-pointer text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+
+        <div class="grid grid-cols-1 md:grid-cols-2">
+          
+          <!-- Product image container -->
+          <div class="relative min-h-[300px] md:h-full bg-surface-container">
+            <img id="modal-img" src="" alt="Delicia" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-surface/10 md:to-surface"></div>
+          </div>
+
+          <!-- Product meta definitions -->
+          <div class="p-6 md:p-8 flex flex-col justify-between space-y-6">
+            <div class="space-y-4">
+              <div>
+                <span id="modal-category" class="font-sans text-[10px] uppercase tracking-widest text-[#c2a47e] font-bold"></span>
+                <h3 id="modal-title" class="font-serif text-2xl md:text-3xl text-primary font-bold mt-1"></h3>
+                <p id="modal-slogan" class="font-sans italic text-xs text-on-surface-variant mt-1.5"></p>
+              </div>
+
+              <!-- Star visual count -->
+              <div id="modal-stars" class="flex gap-0.5 text-primary"></div>
+
+              <p id="modal-description" class="font-sans text-xs md:text-sm text-on-surface-variant leading-relaxed"></p>
+
+              <!-- Specification Table -->
+              <div class="grid grid-cols-2 gap-3 pt-4 border-t border-secondary/10">
+                <div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/40">
+                  <span class="font-sans text-[10px] text-on-surface-variant font-bold uppercase tracking-wider block">Peso</span>
+                  <span id="modal-weight" class="font-mono text-xs font-bold text-on-surface block mt-1"></span>
+                </div>
+                <div class="bg-surface-container-low p-3 rounded-lg border border-outline-variant/40">
+                  <span class="font-sans text-[10px] text-on-surface-variant font-bold uppercase tracking-wider block">Estilo</span>
+                  <span id="modal-style" class="font-mono text-xs font-bold text-on-surface block mt-1"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactivity Area -->
+            <div class="bg-surface-container-high rounded-xl p-4 border border-outline-variant mt-auto">
+              <div class="flex items-center justify-between gap-4 mb-4">
+                <div class="flex flex-col">
+                  <span class="font-sans text-xs text-on-surface-variant font-medium">Cantidad a reservar:</span>
+                  <span class="font-serif text-xs text-secondary mt-1 font-semibold">Unidades listas para hornear</span>
+                </div>
+
+                <!-- Quantity Counters -->
+                <div class="flex items-center border border-outline-variant rounded bg-surface">
+                  <button onclick="decrementModalQty()" class="px-3 py-1.5 hover:bg-surface-container text-on-surface font-bold text-sm transition-colors cursor-pointer select-none">-</button>
+                  <span id="modal-qty-text" class="px-3.5 py-1.5 font-mono text-xs font-bold select-none text-white">1</span>
+                  <button onclick="incrementModalQty()" class="px-3 py-1.5 hover:bg-surface-container text-on-surface font-bold text-sm transition-colors cursor-pointer select-none">+</button>
+                </div>
+              </div>
+
+              <!-- Call to Action -->
+              <button
+                id="modal-add-btn"
+                onclick="addModalItemToCart()"
+                class="w-full py-3 px-6 rounded-md font-sans font-bold text-sm tracking-wide transition-all select-none duration-300 flex items-center justify-center gap-2 border border-white/20 shadow-md relative bg-primary text-black hover:opacity-90 active:scale-[0.98] cursor-pointer"
+              >
+                <span>Reservar para Retiro</span>
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BOOKING MANAGER SIDEPANEL DRAWER -->
+    <div id="bookings-drawer" class="hidden fixed inset-0 z-50 overflow-hidden">
+      <!-- Overlay Backdrop -->
+      <div onclick="closeBookingsDrawer()" class="absolute inset-0 bg-black/60 backdrop-blur-xs transition-opacity"></div>
+
+      <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+        <div class="w-screen max-w-md bg-surface border-l border-outline-variant/65 flex flex-col shadow-2xl relative texture-overlay">
+          
+          <!-- Sidepanel header -->
+          <div class="px-6 py-5 border-b border-outline-variant/65 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="chef-hat" class="w-5 h-5 text-primary"></i>
+              <h3 class="font-serif text-xl text-primary font-bold">Mis Pedidos de Retiro</h3>
+            </div>
+            <button onclick="closeBookingsDrawer()" class="p-1.5 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors border border-outline-variant/40 cursor-pointer">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Drawer Body Content -->
+          <div class="flex-grow overflow-y-auto px-6 py-4 custom-scrollbar whitespace-nowrap">
+            
+            <!-- Reservation complete ticket section -->
+            <div id="booking-code-section" class="hidden bg-surface-container-low border border-outline-variant p-6 rounded-xl text-center space-y-4 my-4 animate-scaleUp">
+              <div class="w-12 h-12 bg-emerald-950/20 text-emerald-400 border border-emerald-900/30 rounded-full flex items-center justify-center mx-auto shadow-md">
+                <i data-lucide="check" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 class="font-serif text-base text-primary font-bold">¡Reserva Confirmada!</h4>
+                <p class="font-sans text-[11px] text-on-surface-variant leading-relaxed mt-1">
+                  Tu solicitud ha sido enviada al taller central. Presenta este folleto en mostrador para recogerlo:
+                </p>
+              </div>
+
+              <!-- High contrast code badge -->
+              <div class="bg-surface border border-outline-variant py-4.5 rounded-lg">
+                <span class="font-sans text-[10px] uppercase font-bold text-secondary tracking-widest block mb-1">Código de Entrega</span>
+                <span id="booking-code-text" class="font-mono text-3xl font-extrabold text-primary block select-all tracking-wider"></span>
+              </div>
+
+              <button onclick="resetCartAfterBooking()" class="w-full py-3 bg-secondary text-black rounded font-sans font-bold text-xs hover:opacity-90 transition-all duration-300 cursor-pointer">
+                Aceptar & Cerrar
+              </button>
+            </div>
+
+            <!-- List of items added to cart -->
+            <div id="cart-items-section" class="space-y-4">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Empty cart state -->
+            <div id="empty-cart-state" class="hidden text-center py-20 space-y-3">
+              <i data-lucide="shopping-bag" class="w-10 h-10 text-secondary/30 mx-auto"></i>
+              <h4 class="font-serif text-base text-primary font-bold">Tu canasta está vacía</h4>
+              <p class="font-sans text-xs text-on-surface-variant max-w-xs mx-auto leading-relaxed">
+                Navega por nuestro catálogo de repostería artesanal y agrega tus delicias favoritas para retirarlas recién horneadas.
+              </p>
+              <button onclick="closeBookingsDrawer()" class="mt-2 px-5 py-2 bg-primary text-black text-xs font-bold rounded-lg hover:opacity-90 transition-colors cursor-pointer">
+                Volver al Almacén
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Drawer Footer - Sticky checkout -->
+          <div id="drawer-checkout-footer" class="hidden border-t border-outline-variant bg-surface-container-low p-5 space-y-4">
+            
+            <!-- Reservation details -->
+            <div class="flex justify-between items-center bg-surface-container p-3 rounded border border-outline-variant/60">
+              <span class="font-serif text-xs font-semibold text-primary">Reserva sin Cargo</span>
+              <span class="font-sans text-xs text-secondary font-bold">Sin costo hoy</span>
+            </div>
+
+            <!-- Checkout Form -->
+            <form onsubmit="handleCheckoutSubmit(event)" class="space-y-3.5">
+              <div class="space-y-1">
+                <label for="bill-name" class="block font-sans text-[9px] uppercase tracking-wider font-bold text-secondary">
+                  Tu nombre y apellido
+                </label>
+                <input
+                  type="text"
+                  id="bill-name"
+                  required
+                  placeholder="Ej. Sofía Loren"
+                  class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 text-xs text-on-surface focus:border-primary outline-none focus:ring-1 focus:ring-primary transition-colors"
+                />
+              </div>
+
+              <div class="space-y-1">
+                <label for="bill-email" class="block font-sans text-[9px] uppercase tracking-wider font-bold text-secondary">
+                  Correo para enviar confirmación
+                </label>
+                <input
+                  type="email"
+                  id="bill-email"
+                  required
+                  placeholder="Ej. sofia@ejemplo.com"
+                  class="w-full bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 text-xs text-on-surface focus:border-primary focus:ring-1 focus:ring-primary transition-colors"
+                />
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-primary text-black py-3 rounded-md font-sans font-bold text-center text-xs tracking-wide hover:opacity-90 transition-all shadow-md relative cursor-pointer"
+              >
+                Confirmar & Generar Retiro
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CORE LOGIC / JAVASCRIPT LAYER -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
